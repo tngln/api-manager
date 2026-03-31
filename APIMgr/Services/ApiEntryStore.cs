@@ -142,10 +142,10 @@ public sealed class ApiEntryStore
         {
             builder.AppendLine();
             builder.AppendLine($"[Entry{index}]");
-            builder.Append("Name=").AppendLine(Escape(entry.Name));
-            builder.Append("ApiKey=").AppendLine(Encrypt(entry.ApiKey));
+            builder.Append("Name=").AppendLine(Escape(entry.Name ?? string.Empty));
+            builder.Append("ApiKey=").AppendLine(Encrypt(entry.ApiKey ?? string.Empty));
             builder.Append("ExpiryDate=").AppendLine(entry.ExpiryDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? string.Empty);
-            builder.Append("Notes=").AppendLine(Escape(entry.Notes));
+            builder.Append("Notes=").AppendLine(Escape(entry.Notes ?? string.Empty));
             index++;
         }
 
@@ -249,6 +249,8 @@ public sealed class ApiEntryStore
 
     private static string Escape(string value)
     {
+        value = value ?? string.Empty;
+
         return value
             .Replace("\\", "\\\\")
             .Replace("\r", "\\r")

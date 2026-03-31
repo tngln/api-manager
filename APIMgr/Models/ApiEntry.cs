@@ -17,12 +17,13 @@ public sealed class ApiEntry : INotifyPropertyChanged
         get => _name;
         set
         {
-            if (_name == value)
+            var normalizedValue = value ?? string.Empty;
+            if (_name == normalizedValue)
             {
                 return;
             }
 
-            _name = value;
+            _name = normalizedValue;
             OnPropertyChanged();
         }
     }
@@ -32,12 +33,13 @@ public sealed class ApiEntry : INotifyPropertyChanged
         get => _apiKey;
         set
         {
-            if (_apiKey == value)
+            var normalizedValue = value ?? string.Empty;
+            if (_apiKey == normalizedValue)
             {
                 return;
             }
 
-            _apiKey = value;
+            _apiKey = normalizedValue;
             OnPropertyChanged();
         }
     }
@@ -62,12 +64,13 @@ public sealed class ApiEntry : INotifyPropertyChanged
         get => _notes;
         set
         {
-            if (_notes == value)
+            var normalizedValue = value ?? string.Empty;
+            if (_notes == normalizedValue)
             {
                 return;
             }
 
-            _notes = value;
+            _notes = normalizedValue;
             OnPropertyChanged();
         }
     }
